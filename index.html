@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICBC Knowledge Test Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0a0a0f;
+  --card: #13131a;
+  --card-hover: #1a1a24;
+  --border: #2a2a3a;
+  --text: #e8e8f0;
+  --text-dim: #7a7a90;
+  --accent: #6366f1;
+  --accent-glow: rgba(99, 102, 241, 0.3);
+  --green: #22c55e;
+  --green-dim: rgba(34, 197, 94, 0.15);
+  --red: #ef4444;
+  --red-dim: rgba(239, 68, 68, 0.15);
+  --amber: #f59e0b;
+  --amber-dim: rgba(245, 158, 11, 0.12);
+}
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Animated background */
+.bg-grid {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(99,102,241,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,102,241,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.bg-glow {
+  position: fixed; z-index: 0; pointer-events: none;
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 70%);
+  top: -200px; right: -200px;
+  animation: glowFloat 15s ease-in-out infinite;
+}
+.bg-glow-2 {
+  position: fixed; z-index: 0; pointer-events: none;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(34,197,94,0.05) 0%, transparent 70%);
+  bottom: -150px; left: -150px;
+  animation: glowFloat2 18s ease-in-out infinite;
+}
+@keyframes glowFloat {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-80px, 60px); }
+}
+@keyframes glowFloat2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(60px, -80px); }
+}
+
+.app {
+  position: relative; z-index: 1;
+  max-width: 700px; margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+/* Page transitions */
+.page { animation: pageIn 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Staggered children */
+.stagger > * {
+  opacity: 0; animation: staggerIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger > *:nth-child(4) { animation-delay: 0.2s; }
+.stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger > *:nth-child(6) { animation-delay: 0.3s; }
+.stagger > *:nth-child(7) { animation-delay: 0.35s; }
+.stagger > *:nth-child(8) { animation-delay: 0.4s; }
+@keyframes staggerIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Header */
+.logo-row {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 8px;
+}
+.logo-icon {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent), #8b5cf6);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px; color: #fff;
+  letter-spacing: 1px; box-shadow: 0 4px 20px var(--accent-glow);
+}
+.header-text h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px; font-weight: 400; letter-spacing: -0.5px;
+}
+.header-text p {
+  font-size: 13px; color: var(--text-dim); margin-top: 2px;
+}
+.hero-subtitle {
+  font-size: 15px; color: var(--text-dim); margin: 12px 0 32px;
+  line-height: 1.6;
+}
+
+/* Cards */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 16px;
+  transition: all 0.3s ease;
+}
+.card:hover { border-color: rgba(99,102,241,0.3); }
+
+.card-label {
+  font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 2px;
+  color: var(--text-dim); margin-bottom: 14px;
+}
+
+/* Chip selectors */
+.chip-grid {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.chip {
+  padding: 10px 18px; border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px; font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.chip:hover {
+  border-color: var(--accent);
+  color: var(--text);
+  background: rgba(99,102,241,0.06);
+}
+.chip.active {
+  border-color: var(--accent);
+  background: rgba(99,102,241,0.12);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(99,102,241,0.1);
+}
+
+/* Start button */
+.start-btn {
+  width: 100%; padding: 18px;
+  margin-top: 28px;
+  background: linear-gradient(135deg, var(--accent), #8b5cf6);
+  color: #fff; border: none; border-radius: 14px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px; font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative; overflow: hidden;
+}
+.start-btn::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.1));
+  opacity: 0; transition: opacity 0.3s;
+}
+.start-btn:hover::before { opacity: 1; }
+.start-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px var(--accent-glow);
+}
+.start-btn:active { transform: translateY(0); }
+
+.pass-note {
+  text-align: center; font-size: 13px;
+  color: var(--text-dim); margin-top: 14px;
+}
+.pass-note span { color: var(--accent); font-weight: 600; }
+
+/* Stats row on menu */
+.stats-row {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px; text-align: center;
+}
+.stat-num {
+  font-size: 26px; font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), #a78bfa);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.stat-label { font-size: 11px; color: var(--text-dim); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+
+/* Progress bar (quiz) */
+.progress-wrap {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+}
+.progress-text { font-size: 13px; font-weight: 600; color: var(--text-dim); white-space: nowrap; }
+.progress-bar {
+  flex: 1; height: 4px; background: var(--border); border-radius: 4px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--accent), #a78bfa);
+  border-radius: 4px; transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.score-live { font-size: 13px; font-weight: 700; color: var(--green); white-space: nowrap; }
+
+/* Category pill */
+.cat-pill {
+  display: inline-block;
+  padding: 5px 14px; border-radius: 8px;
+  font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  background: rgba(99,102,241,0.1);
+  color: var(--accent); margin-bottom: 16px;
+  border: 1px solid rgba(99,102,241,0.2);
+}
+
+/* Question */
+.question-text {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px; line-height: 1.5;
+  font-weight: 400; margin-bottom: 24px;
+}
+
+/* Options */
+.options { display: flex; flex-direction: column; gap: 10px; }
+.option-btn {
+  display: flex; align-items: center; gap: 14px;
+  width: 100%; padding: 16px 18px;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px; font-weight: 500;
+  cursor: pointer; text-align: left;
+  transition: all 0.25s ease;
+  position: relative; overflow: hidden;
+}
+.option-btn::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.02));
+  opacity: 0; transition: opacity 0.3s;
+}
+.option-btn:hover:not(.disabled) {
+  border-color: var(--accent);
+  background: var(--card-hover);
+  transform: translateX(4px);
+}
+.option-btn:hover:not(.disabled)::before { opacity: 1; }
+
+.opt-letter {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+  flex-shrink: 0; transition: all 0.3s;
+}
+.option-btn.correct {
+  border-color: var(--green);
+  background: var(--green-dim);
+  animation: correctPop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.option-btn.correct .opt-letter { background: var(--green); color: #fff; }
+@keyframes correctPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+.option-btn.wrong {
+  border-color: var(--red);
+  background: var(--red-dim);
+  animation: wrongShake 0.4s ease;
+}
+.option-btn.wrong .opt-letter { background: var(--red); color: #fff; }
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.option-btn.dimmed { opacity: 0.35; pointer-events: none; }
+.option-btn.disabled { pointer-events: none; }
+
+/* Explanation */
+.explanation {
+  margin-top: 20px; padding: 18px;
+  background: var(--amber-dim);
+  border-left: 3px solid var(--amber);
+  border-radius: 0 12px 12px 0;
+  font-size: 14px; line-height: 1.7;
+  color: #d4a017;
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.explanation strong { color: #fbbf24; }
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Next button */
+.next-btn {
+  width: 100%; padding: 16px; margin-top: 20px;
+  background: #fff; color: #0a0a0f;
+  border: none; border-radius: 12px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px; font-weight: 700;
+  cursor: pointer; transition: all 0.3s;
+}
+.next-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(255,255,255,0.1);
+}
+
+/* Results */
+.result-circle {
+  width: 140px; height: 140px; margin: 0 auto 20px;
+  border-radius: 50%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  font-size: 42px; font-weight: 700;
+  position: relative;
+  animation: resultPop 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.result-circle.pass {
+  background: var(--green-dim);
+  border: 3px solid var(--green);
+  color: var(--green);
+  box-shadow: 0 0 60px rgba(34,197,94,0.15);
+}
+.result-circle.fail {
+  background: var(--red-dim);
+  border: 3px solid var(--red);
+  color: var(--red);
+  box-shadow: 0 0 60px rgba(239,68,68,0.15);
+}
+.result-circle small { font-size: 12px; font-weight: 600; letter-spacing: 1px; }
+@keyframes resultPop {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.result-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 30px; text-align: center; margin-bottom: 6px;
+}
+.result-sub {
+  text-align: center; font-size: 15px; color: var(--text-dim); margin-bottom: 32px;
+}
+
+/* Review items */
+.review-item {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+.review-item:last-child { border-bottom: none; }
+.review-q { font-weight: 600; font-size: 14px; margin-bottom: 8px; line-height: 1.5; }
+.review-wrong { color: var(--red); font-size: 13px; margin: 3px 0; }
+.review-correct { color: var(--green); font-size: 13px; font-weight: 600; margin: 3px 0; }
+.review-expl { color: var(--text-dim); font-size: 13px; margin-top: 8px; line-height: 1.6; }
+
+/* Confetti canvas */
+#confetti { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
+
+/* Mobile tweaks */
+@media (max-width: 500px) {
+  .header-text h1 { font-size: 22px; }
+  .question-text { font-size: 19px; }
+  .stats-row { grid-template-columns: 1fr; }
+  .result-title { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<div class="bg-glow-2"></div>
+<canvas id="confetti"></canvas>
+
+<div class="app" id="app"></div>
+
+<script>
+const questions = [
+  {cat:"Signs & Signals",q:"What does a solid yellow line on your side of the road mean?",opts:["You may pass when safe","No passing allowed","Road is under construction","Lane is reserved for HOV"],ans:1,expl:"A solid yellow line on your side means you must not cross to pass. Only a broken yellow line on your side permits passing when safe."},
+  {cat:"Signs & Signals",q:"What should you do when you see a flashing green light at an intersection?",opts:["Stop and wait","Proceed with caution — it's about to turn yellow","It's a pedestrian-controlled light; proceed but be ready to stop","Speed up to get through"],ans:2,expl:"In BC, a flashing green light means the intersection is pedestrian-controlled. Proceed, but be prepared to stop if it changes."},
+  {cat:"Signs & Signals",q:"When are playground zone speed limits (30 km/h) in effect?",opts:["Only during school hours","24 hours a day","From dawn to dusk, every day","Only when children are present"],ans:2,expl:"Playground zone speed limits of 30 km/h are in effect every day from dawn to dusk, whether or not children are visible."},
+  {cat:"Signs & Signals",q:"What does a broken white line on the road indicate?",opts:["Traffic flows in opposite directions","You may change lanes when safe","No lane changing allowed","Road shoulder marking"],ans:1,expl:"Broken white lines separate lanes moving in the same direction. You may change lanes when it is safe."},
+  {cat:"Signs & Signals",q:"What does a yield sign require you to do?",opts:["Stop completely before entering","Let traffic on the through road have the right-of-way","Speed up to merge","Honk to warn other drivers"],ans:1,expl:"A yield sign means you must let traffic on the through road go first. Enter without stopping only if there's no conflicting traffic."},
+  {cat:"Signs & Signals",q:"What does a diamond-shaped sign indicate?",opts:["Regulatory instruction","A warning about conditions ahead","Information or destination","Construction zone"],ans:1,expl:"Diamond-shaped signs are warning signs alerting you to potential hazards or changes in road conditions ahead."},
+  {cat:"Signs & Signals",q:"What is the default speed limit within cities and towns in BC?",opts:["30 km/h","40 km/h","50 km/h","60 km/h"],ans:2,expl:"Unless a sign says otherwise, the speed limit is 50 km/h within cities and towns in BC."},
+  {cat:"Signs & Signals",q:"What is the default speed limit outside cities and towns in BC?",opts:["60 km/h","80 km/h","100 km/h","110 km/h"],ans:1,expl:"Unless otherwise posted, the speed limit outside cities and towns in BC is 80 km/h."},
+  {cat:"Signs & Signals",q:"What is the maximum speed in a lane or alleyway within municipalities?",opts:["10 km/h","15 km/h","20 km/h","30 km/h"],ans:2,expl:"20 km/h is the maximum speed limit in a lane or alleyway within municipalities unless otherwise posted."},
+  {cat:"Signs & Signals",q:"What do double solid yellow lines mean?",opts:["Passing is allowed in both directions","No passing from either direction","Only left turns are allowed","HOV lane boundary"],ans:1,expl:"Double solid yellow lines mean passing is not permitted from either direction."},
+  {cat:"Signs & Signals",q:"What must you do at a solid red light if you want to turn left from a one-way street onto another one-way street?",opts:["You cannot turn on a red light","Stop, yield, then turn left if safe","Proceed without stopping","Wait for a green light only"],ans:1,expl:"In BC, you may turn left on a red only when turning from a one-way street onto a one-way street, after stopping and yielding."},
+
+  {cat:"Rules of the Road",q:"At a four-way stop, if two vehicles arrive at the same time, who goes first?",opts:["The vehicle on the left","The vehicle on the right","The larger vehicle","The vehicle going straight"],ans:1,expl:"At a four-way stop, when two vehicles arrive at the same time, the vehicle on the right goes first."},
+  {cat:"Rules of the Road",q:"If two facing vehicles arrive at a four-way stop together, and one is turning left, who yields?",opts:["The vehicle going straight","The vehicle turning left yields","Both should stop and wait","Whoever has more passengers"],ans:1,expl:"The vehicle making a left turn should yield to the one going straight through."},
+  {cat:"Rules of the Road",q:"Which direction must you travel around a traffic circle?",opts:["Clockwise","Counter-clockwise (to the right)","Either direction","Follow the arrows only"],ans:1,expl:"You must go around a traffic circle counter-clockwise. Turn right to enter and right to leave."},
+  {cat:"Rules of the Road",q:"When entering a traffic circle with no posted signs, how should you treat it?",opts:["As a yield intersection","As a stop sign","As an uncontrolled intersection","As a green light"],ans:2,expl:"If there are no signs, treat it as an uncontrolled intersection and yield to traffic already in the circle."},
+  {cat:"Rules of the Road",q:"When can you make a right turn on a red light in BC?",opts:["Never","Only at marked intersections","After a complete stop and yielding, unless a sign prohibits it","Any time if there's no traffic"],ans:2,expl:"You may turn right on red after stopping completely and yielding to pedestrians and traffic, unless a sign prohibits it."},
+  {cat:"Rules of the Road",q:"What must you do when an emergency vehicle with flashing lights approaches?",opts:["Speed up to get out of the way","Pull over to the right and stop","Stop immediately wherever you are","Continue at the same speed"],ans:1,expl:"Pull over to the right side of the road and stop until the emergency vehicle passes."},
+  {cat:"Rules of the Road",q:"What must you do when a school bus has its red lights flashing?",opts:["Slow down to 30 km/h","Stop and wait until the lights stop flashing","Pass carefully on the left","Honk to alert children"],ans:1,expl:"Stop from either direction when a school bus has red lights flashing. Wait until they stop before proceeding."},
+  {cat:"Rules of the Road",q:"What is a two-way left-turn lane used for?",opts:["Passing slower vehicles","Making left turns from either direction of travel","Parking during off-peak hours","Emergency vehicle use only"],ans:1,expl:"A two-way left-turn lane is shared by vehicles from both directions for making left turns. Never use it for passing."},
+  {cat:"Rules of the Road",q:"When entering a roundabout, which direction do you travel?",opts:["Clockwise","Counter-clockwise","Whichever is shorter","Follow the vehicle ahead"],ans:1,expl:"In a roundabout, always travel counter-clockwise (to the right). Yield to vehicles already in the roundabout."},
+
+  {cat:"Safe Driving",q:"What is the 'two-second rule' used for?",opts:["Timing your signal before a turn","Maintaining a safe following distance","How long to wait at a stop sign","Checking mirrors every two seconds"],ans:1,expl:"The two-second rule helps maintain safe following distance. When the vehicle ahead passes a point, you should reach it no sooner than two seconds later."},
+  {cat:"Safe Driving",q:"What is the main purpose of shoulder checking?",opts:["To check for speed limit signs","To see into your blind spots","To signal other drivers","To verify mirror adjustment"],ans:1,expl:"Shoulder checking lets you see into blind spots — areas beside your vehicle not visible in mirrors."},
+  {cat:"Safe Driving",q:"What does 'overdriving your headlights' mean?",opts:["Using high beams in the city","Driving too fast to stop within the lit distance","Having headlights that are too bright","Leaving headlights on during the day"],ans:1,expl:"Overdriving headlights means driving so fast you can't stop within the distance your headlights illuminate."},
+  {cat:"Safe Driving",q:"When should you increase following distance beyond two seconds?",opts:["Only in school zones","In poor conditions: rain, snow, fog, or behind large vehicles","Only on highways","Never — two seconds is always sufficient"],ans:1,expl:"Increase following distance in poor weather, reduced visibility, slippery roads, behind large vehicles, or when tired."},
+  {cat:"Safe Driving",q:"What is 'covering the brake'?",opts:["Pumping the brakes rapidly","Resting your foot lightly on the brake pedal without pressing","Applying the parking brake while driving","Using engine braking in low gear"],ans:1,expl:"Covering the brake means resting your foot lightly on the brake without activating it, so you can respond faster."},
+  {cat:"Safe Driving",q:"When is it legal to use a hand-held electronic device while driving in BC?",opts:["At a red light","In slow-moving traffic","Never while operating a vehicle","When using a hands-free mount"],ans:2,expl:"It is illegal to use a hand-held device while driving in BC, including at red lights. Use a hands-free system."},
+  {cat:"Safe Driving",q:"What is the safest hand position on the steering wheel?",opts:["12 and 6 o'clock","9 and 3, or 10 and 2 o'clock","One hand at 12 o'clock","Whatever feels comfortable"],ans:1,expl:"9 and 3 or 10 and 2 gives maximum control and keeps hands clear of the airbag zone."},
+  {cat:"Safe Driving",q:"The posted speed limit represents the maximum speed for which conditions?",opts:["All weather conditions","Ideal conditions only","Daytime only","Dry roads only"],ans:1,expl:"The posted speed limit is the maximum for ideal conditions. Choose a slower speed if conditions are not ideal."},
+
+  {cat:"Vehicle Safety",q:"How far should you sit from the steering wheel if your vehicle has an airbag?",opts:["At least 15 cm (6 in)","At least 25 cm (10 in)","At least 35 cm (14 in)","Distance doesn't matter"],ans:1,expl:"Sit at least 25 cm (10 inches) from the steering wheel to allow the airbag to inflate safely."},
+  {cat:"Vehicle Safety",q:"Until what age or height must a child use a booster seat in BC?",opts:["Age 6 or 120 cm","Age 8 or 135 cm","Age 9 or 145 cm (4'9\"), whichever comes first","Age 12 or 150 cm"],ans:2,expl:"A child must use a booster seat until at least age 9 or 145 cm (4'9\"), whichever comes first."},
+  {cat:"Vehicle Safety",q:"Why should you NOT place a rear-facing child seat in the front passenger seat?",opts:["It blocks the driver's view","The airbag could kill or seriously injure the child","It's harder to install correctly","The seatbelt doesn't fit properly"],ans:1,expl:"The airbag could kill or seriously injure a child in a rear-facing seat if it deploys. Always use the back seat."},
+  {cat:"Vehicle Safety",q:"How should you adjust side mirrors for best visibility?",opts:["See the full side of your car","Only a slight part of your vehicle's side visible","See the road directly behind you","Match the rear-view mirror angle"],ans:1,expl:"Adjust so only a slight part of your vehicle is visible. This minimizes blind spots."},
+  {cat:"Vehicle Safety",q:"What is the primary purpose of head restraints?",opts:["Comfort during long drives","To help prevent whiplash injuries","To improve posture","To block rear-view glare"],ans:1,expl:"Head restraints prevent whiplash. Adjust so the top is at least level with the top of your head, as close as possible."},
+  {cat:"Vehicle Safety",q:"How should you wear a seatbelt correctly?",opts:["Shoulder strap under the arm for comfort","Snugly over the chest and low over the hips","Loosely so you can move freely","Only the lap belt is needed"],ans:1,expl:"The seatbelt should fit snugly over your chest and low over your hips. Never wear the shoulder strap under your arm."},
+
+  {cat:"Sharing the Road",q:"How much space must you give a cyclist when passing?",opts:["At least 0.5 metres","At least 1 metre","At least 1.5 metres","As much as possible"],ans:1,expl:"Leave at least 1 metre of space when passing a cyclist. More space is better when possible."},
+  {cat:"Sharing the Road",q:"What should you do when a pedestrian is at a marked crosswalk?",opts:["Honk to acknowledge them","Stop and yield the right-of-way","Slow down but continue if safe","Flash your headlights"],ans:1,expl:"You must stop and yield the right-of-way to pedestrians at marked or unmarked crosswalks."},
+  {cat:"Sharing the Road",q:"When passing a stopped vehicle with flashing lights on a multi-lane road, what must you do?",opts:["Maintain your speed","Move over to another lane if safe, or slow down","Stop completely","Flash your hazard lights"],ans:1,expl:"Move over to another lane if possible, or slow down significantly when passing stopped vehicles with flashing lights."},
+  {cat:"Sharing the Road",q:"When following a motorcycle, you should:",opts:["Follow closer since they stop faster","Keep at least a 2-second distance, more in poor conditions","Drive beside them in the same lane","Flash lights so they know you're there"],ans:1,expl:"Give motorcycles the same following distance as any vehicle. They need the full lane width — never share their lane."},
+
+  {cat:"Impairment & Fitness",q:"Is it legal to smoke in a vehicle with passengers under 16?",opts:["Yes, if windows are open","Yes, with parental consent","No, it is illegal","Only in the back seat"],ans:2,expl:"It is illegal to smoke in any motor vehicle with passengers under 16, regardless of window position."},
+  {cat:"Impairment & Fitness",q:"Which of the following can impair driving ability?",opts:["Only alcohol","Only illegal drugs","Alcohol, drugs, cannabis, and some prescriptions","Only illegal substances"],ans:2,expl:"Alcohol, illegal drugs, cannabis, and even some prescription/over-the-counter medications can all impair driving."},
+  {cat:"Impairment & Fitness",q:"What is the best way to handle an aggressive driver?",opts:["Match their speed","Make eye contact to assert yourself","Avoid eye contact, don't react, let them pass","Honk repeatedly"],ans:2,expl:"Don't engage. Avoid eye contact, don't react, and let them pass. Pull over if needed."},
+
+  {cat:"Emergencies",q:"If your vehicle starts to skid, what should you do?",opts:["Brake hard immediately","Steer where you want to go and ease off the gas","Turn the wheel opposite to the skid","Shift to a higher gear"],ans:1,expl:"Ease off the gas and steer in the direction you want the front of the vehicle to go. Don't brake hard."},
+  {cat:"Emergencies",q:"What should you do if your brakes fail?",opts:["Turn off the engine immediately","Pump brakes rapidly, downshift, use parking brake gently","Steer into oncoming traffic","Open the door to create drag"],ans:1,expl:"Pump the brakes rapidly, downshift to lower gears, and carefully apply the parking brake. Look for an escape route."},
+  {cat:"Emergencies",q:"What should you do during a tire blowout?",opts:["Brake hard immediately","Grip the wheel firmly, ease off the gas, coast to a safe stop","Swerve to the shoulder immediately","Accelerate to stabilize"],ans:1,expl:"Grip the steering wheel, ease off the gas, let the vehicle slow naturally. Don't brake suddenly."},
+  {cat:"Emergencies",q:"If your hood flies up while driving, what should you do?",opts:["Slam on the brakes","Look through the gap or side window, slow down, pull over","Swerve to the shoulder","Turn off the engine"],ans:1,expl:"Look through the gap under the hood or out the side window. Slow down gradually and pull over safely."},
+  {cat:"Emergencies",q:"At the scene of a crash, what should you do?",opts:["Drive past to avoid blocking traffic","Stop safely, call 911, help if safe to do so","Move injured people immediately","Direct traffic around the scene"],ans:1,expl:"Stop in a safe location, call 911, and help if it's safe. Don't move injured people unless there's immediate danger."},
+
+  {cat:"Licensing",q:"How many questions are on the ICBC knowledge test?",opts:["40 questions, need 32 right","50 questions, need 40 right","50 questions, need 45 right","25 questions, need 20 right"],ans:1,expl:"The test has 50 multiple-choice questions. You need at least 40 correct (80%) to pass."},
+  {cat:"Licensing",q:"If you fail the knowledge test, how long before you can retake it?",opts:["24 hours","3 days","7 days","14 days"],ans:2,expl:"You must wait at least 7 days before retaking the knowledge test."},
+  {cat:"Licensing",q:"How long can you drive in BC with a valid out-of-country licence?",opts:["30 days","60 days","90 days","6 months"],ans:2,expl:"New BC residents have 90 days to switch their valid international licence to a BC driver's licence."},
+];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const cats = [...new Set(questions.map(q => q.cat))];
+let state = { mode: 'menu', category: 'All', count: 20, pool: [], idx: 0, selected: null, score: 0, answers: [] };
+
+function render() {
+  const app = document.getElementById('app');
+  if (state.mode === 'menu') renderMenu(app);
+  else if (state.mode === 'quiz') renderQuiz(app);
+  else renderResults(app);
+}
+
+function renderMenu(el) {
+  el.innerHTML = `
+    <div class="page stagger">
+      <div class="logo-row">
+        <div class="logo-icon">ICBC</div>
+        <div class="header-text">
+          <h1>Knowledge Test Prep</h1>
+          <p>Based on the Learn to Drive Smart manual</p>
+        </div>
+      </div>
+      <p class="hero-subtitle">Practice questions covering road signs, rules of the road, safe driving, emergencies, and more. Built from the official ICBC manual.</p>
+
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-num">50</div><div class="stat-label">Questions</div></div>
+        <div class="stat-card"><div class="stat-num">8</div><div class="stat-label">Categories</div></div>
+        <div class="stat-card"><div class="stat-num">80%</div><div class="stat-label">To Pass</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Category</div>
+        <div class="chip-grid">
+          ${['All', ...cats].map(c => `<button class="chip ${state.category === c ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Number of Questions</div>
+        <div class="chip-grid">
+          ${[10, 20, 30, 50].map(n => `<button class="chip ${state.count === n ? 'active' : ''}" onclick="setCount(${n})">${n}</button>`).join('')}
+        </div>
+      </div>
+
+      <button class="start-btn" onclick="startQuiz()">Start Practice Test →</button>
+      <p class="pass-note">You need <span>80%</span> to pass the real ICBC test</p>
+    </div>
+  `;
+}
+
+function renderQuiz(el) {
+  const q = state.pool[state.idx];
+  const pct = ((state.idx + 1) / state.pool.length) * 100;
+  const letters = ['A', 'B', 'C', 'D'];
+  const answered = state.selected !== null;
+
+  el.innerHTML = `
+    <div class="page stagger">
+      <div class="progress-wrap">
+        <span class="progress-text">Q${state.idx + 1}/${state.pool.length}</span>
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <span class="score-live">${state.score} ✓</span>
+      </div>
+
+      <div class="cat-pill">${q.cat}</div>
+      <div class="question-text">${q.q}</div>
+
+      <div class="options">
+        ${q.opts.map((o, i) => {
+          let cls = 'option-btn';
+          if (answered) {
+            cls += ' disabled';
+            if (i === q.ans) cls += ' correct';
+            else if (i === state.selected) cls += ' wrong';
+            else cls += ' dimmed';
+          }
+          return `<button class="${cls}" onclick="selectOpt(${i})">
+            <span class="opt-letter">${letters[i]}</span>
+            <span>${o}</span>
+          </button>`;
+        }).join('')}
+      </div>
+
+      ${answered ? `
+        <div class="explanation">
+          <strong>${state.selected === q.ans ? '✓ Correct!' : '✗ Incorrect'}</strong><br>
+          ${q.expl}
+        </div>
+        <button class="next-btn" onclick="nextQ()">
+          ${state.idx + 1 >= state.pool.length ? 'See Results →' : 'Next Question →'}
+        </button>
+      ` : ''}
+    </div>
+  `;
+}
+
+function renderResults(el) {
+  const total = state.pool.length;
+  const pct = Math.round((state.score / total) * 100);
+  const passed = pct >= 80;
+  const wrong = state.answers.filter(a => !a.correct);
+
+  if (passed) launchConfetti();
+
+  el.innerHTML = `
+    <div class="page stagger">
+      <div class="result-circle ${passed ? 'pass' : 'fail'}">
+        ${pct}%
+        <small>${passed ? 'PASSED' : 'FAILED'}</small>
+      </div>
+      <div class="result-title">${passed ? 'Congratulations!' : 'Keep Practicing'}</div>
+      <div class="result-sub">${state.score} out of ${total} correct — ${passed ? 'You\'re ready for the real test!' : 'You need 80% to pass. Review below and try again.'}</div>
+
+      ${wrong.length > 0 ? `
+        <div class="card">
+          <div class="card-label">Review Incorrect Answers (${wrong.length})</div>
+          ${wrong.map((a, i) => `
+            <div class="review-item">
+              <div class="review-q">${i + 1}. ${a.question.q}</div>
+              <div class="review-wrong">✗ Your answer: ${a.question.opts[a.chosen]}</div>
+              <div class="review-correct">✓ Correct: ${a.question.opts[a.question.ans]}</div>
+              <div class="review-expl">${a.question.expl}</div>
+            </div>
+          `).join('')}
+        </div>
+      ` : '<div class="card"><div class="card-label">Perfect Score! 🎉</div><p style="color:var(--text-dim)">You got every single question right.</p></div>'}
+
+      <button class="start-btn" onclick="backToMenu()">← Try Again</button>
+    </div>
+  `;
+}
+
+// Actions
+function setCat(c) { state.category = c; render(); }
+function setCount(n) { state.count = n; render(); }
+
+function startQuiz() {
+  let pool = state.category === 'All' ? questions : questions.filter(q => q.cat === state.category);
+  pool = shuffle(pool).slice(0, Math.min(state.count, pool.length));
+  state = { ...state, mode: 'quiz', pool, idx: 0, selected: null, score: 0, answers: [] };
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  render();
+}
+
+function selectOpt(i) {
+  if (state.selected !== null) return;
+  state.selected = i;
+  const q = state.pool[state.idx];
+  const correct = i === q.ans;
+  if (correct) state.score++;
+  state.answers.push({ question: q, chosen: i, correct });
+  render();
+}
+
+function nextQ() {
+  if (state.idx + 1 >= state.pool.length) {
+    state.mode = 'results';
+  } else {
+    state.idx++;
+    state.selected = null;
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  render();
+}
+
+function backToMenu() {
+  state.mode = 'menu';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  render();
+}
+
+// Confetti
+function launchConfetti() {
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const particles = [];
+  const colors = ['#6366f1', '#22c55e', '#f59e0b', '#ef4444', '#a78bfa', '#38bdf8', '#fb7185'];
+
+  for (let i = 0; i < 150; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      w: Math.random() * 10 + 4,
+      h: Math.random() * 6 + 3,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      vx: (Math.random() - 0.5) * 4,
+      vy: Math.random() * 3 + 2,
+      rot: Math.random() * 360,
+      rotSpeed: (Math.random() - 0.5) * 10,
+      opacity: 1
+    });
+  }
+
+  let frame = 0;
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.rotSpeed;
+      if (frame > 80) p.opacity -= 0.01;
+      if (p.opacity <= 0) return;
+      alive = true;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.globalAlpha = Math.max(0, p.opacity);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    frame++;
+    if (alive) requestAnimationFrame(animate);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  animate();
+}
+
+render();
+</script>
+</body>
+</html>
